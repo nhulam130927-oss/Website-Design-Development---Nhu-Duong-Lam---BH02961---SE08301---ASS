@@ -1,0 +1,286 @@
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #ffffff;
+    color: #111111;
+}
+
+/* HEADER */
+.header {
+    width: 100%;
+    height: 80px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 900;
+    color: #111111;
+    text-decoration: none;
+    letter-spacing: -2px;
+}
+
+.back-link {
+    text-decoration: none;
+    color: #111111;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.back-link:hover {
+    opacity: 0.5;
+}
+
+/* MAIN CONTAINER */
+.account-container {
+    min-height: calc(100vh - 80px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+/* LEFT IMAGE */
+.account-image {
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.35),
+            rgba(0, 0, 0, 0.55)
+        ),
+        url("https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1200&q=85");
+
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    padding: 60px;
+    color: white;
+}
+
+.image-content p {
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.image-content h1 {
+    font-size: clamp(40px, 5vw, 70px);
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: -3px;
+    margin-bottom: 25px;
+}
+
+.image-content span {
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+/* RIGHT FORM */
+.account-form {
+    width: 100%;
+    max-width: 480px;
+    margin: auto;
+    padding: 60px 40px;
+}
+
+/* TABS */
+.form-tabs {
+    display: flex;
+    border-bottom: 1px solid #dddddd;
+    margin-bottom: 40px;
+}
+
+.tab {
+    flex: 1;
+    padding: 15px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    color: #999999;
+}
+
+.tab.active {
+    color: #111111;
+    border-bottom: 2px solid #111111;
+}
+
+/* HEADING */
+.form-heading {
+    margin-bottom: 35px;
+}
+
+.form-heading h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    font-weight: 800;
+}
+
+.form-heading p {
+    color: #777777;
+    font-size: 14px;
+}
+
+/* FORM GROUP */
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.form-group input {
+    width: 100%;
+    height: 50px;
+    padding: 0 15px;
+    border: 1px solid #dddddd;
+    outline: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #111111;
+}
+
+/* HIDE ELEMENT */
+.hidden {
+    display: none !important;
+}
+
+/* PASSWORD */
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 65px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    font-size: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+
+/* FORGOT PASSWORD */
+.forgot-password {
+    text-align: right;
+    margin-top: -10px;
+    margin-bottom: 25px;
+}
+
+.forgot-password button {
+    background: none;
+    border: none;
+    color: #555555;
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* MESSAGE */
+.message {
+    min-height: 20px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.message.success {
+    color: #16833b;
+}
+
+.message.error {
+    color: #d62828;
+}
+
+/* SUBMIT BUTTON */
+.submit-button {
+    width: 100%;
+    height: 52px;
+    background: #111111;
+    color: white;
+    border: 1px solid #111111;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-button:hover {
+    background: white;
+    color: #111111;
+}
+
+/* SWITCH TEXT */
+.switch-text {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 13px;
+    color: #777777;
+}
+
+.switch-text button {
+    background: none;
+    border: none;
+    font-weight: bold;
+    color: #111111;
+    cursor: pointer;
+    margin-left: 5px;
+    text-decoration: underline;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+
+    .header {
+        height: 65px;
+        padding: 0 20px;
+    }
+
+    .account-container {
+        grid-template-columns: 1fr;
+    }
+
+    .account-image {
+        min-height: 300px;
+        padding: 35px;
+    }
+
+    .image-content h1 {
+        font-size: 45px;
+    }
+
+    .account-form {
+        padding: 45px 25px;
+    }
+
+}

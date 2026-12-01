@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111111">
+    <meta name="description" content="Discover the latest LONELY STONIE streetwear collection.">
+    <title>Products | LONELY STONIE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="products.css">
+    <script src="products.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+    <a class="brand" href="home.html">LONELY STONIE<span>®</span></a>
+
+    <nav class="main-nav" aria-label="Product categories">
+        <button class="filter-button nav-category" data-filter="new">NEW ARRIVALS</button>
+        <button class="filter-button nav-category" data-filter="t-shirts">TOP</button>
+        <button class="filter-button nav-category" data-filter="bottoms">BOTTOM</button>
+        <button class="filter-button nav-category" data-filter="accessories">ACCESSORIES</button>
+        <button class="filter-button nav-category sale-nav" data-filter="sale">SALE</button>
+    </nav>
+
+    <button class="header-bag" id="headerBagButton" type="button">
+        BAG <span id="cartCount">0</span>
+    </button>
+</header>
+
+<main class="page-container">
+
+    <div class="page-topline">
+        <a class="home-back" href="home.html">← BACK TO HOME</a>
+        <span class="topline-label">OFFICIAL STORE · 2026</span>
+    </div>
+
+    <section class="page-heading">
+        <div>
+            <p class="eyebrow">LONELY STONIE / THE COLLECTION</p>
+            <h1>FIND YOUR<br>OWN <span>STYLE.</span></h1>
+        </div>
+
+        <div class="heading-side">
+            <p>Everyday essentials.</p>
+            <p>Streetwear made for your own expression.</p>
+            <span class="heading-index">COLLECTION 001 — 2026</span>
+        </div>
+    </section>
+
+    <section class="shop-toolbar">
+        <label class="search-box">
+            <span class="search-icon">⌕</span>
+            <input
+                type="search"
+                id="productSearch"
+                placeholder="Search products by name or code..."
+                aria-label="Search products"
+            >
+            <span class="search-shortcut">SEARCH</span>
+        </label>
+
+        <label class="sort-box">
+            <span>SORT BY</span>
+            <select id="sortSelect">
+                <option value="default">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="name-asc">Name: A–Z</option>
+            </select>
+        </label>
+    </section>
+
+    <section class="shop-layout">
+
+        <aside class="filter-sidebar">
+            <div class="sidebar-heading">
+                <h2>FILTER</h2>
+                <span>01 — 07</span>
+            </div>
+
+            <p class="filter-label">SHOP BY CATEGORY</p>
+
+            <button class="filter-button active" data-filter="all">
+                <span>All Products</span>
+                <span class="filter-number">17</span>
+            </button>
+
+            <button class="filter-button" data-filter="t-shirts">
+                <span>T-Shirts</span>
+            </button>
+
+            <button class="filter-button" data-filter="bottoms">
+                <span>Bottoms</span>
+            </button>
+
+            <button class="filter-button" data-filter="shorts">
+                <span>Shorts</span>
+            </button>
+
+            <button class="filter-button" data-filter="accessories">
+                <span>Accessories</span>
+            </button>
+
+            <div class="filter-divider"></div>
+
+            <p class="filter-label">SPECIAL COLLECTIONS</p>
+
+            <button class="filter-button" data-filter="new">
+                <span>New Arrivals</span>
+                <span class="filter-tag">NEW</span>
+            </button>
+
+            <button class="filter-button sale-filter" data-filter="sale">
+                <span>Sale Items</span>
+                <span class="filter-tag">SALE</span>
+            </button>
+
+            <button type="button" id="resetFilters" class="reset-filter">
+                CLEAR ALL FILTERS ↗
+            </button>
+
+            <div class="sidebar-note">
+                <span class="sidebar-note-line"></span>
+                <p>LESS BUT BETTER.</p>
+                <p>WEAR YOUR IDENTITY.</p>
+            </div>
+        </aside>
+
+        <div class="products-section">
+
+            <div class="results-heading">
+                <div>
+                    <span class="results-kicker">THE SELECTION</span>
+                    <span id="productCount">17 products</span>
+                </div>
+                <span class="results-note">LONELY STONIE® — EST. 2026</span>
+            </div>
+
+            <div id="productGrid" class="product-grid"></div>
+
+            <div id="noProducts" class="no-products" hidden>
+                <span class="empty-icon">∅</span>
+                <h2>NOTHING FOUND.</h2>
+                <p>Try another keyword or clear your filters.</p>
+                <button type="button" id="resetSearch" class="dark-button">
+                    VIEW ALL PRODUCTS
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="footer-top">
+        <a class="brand footer-brand" href="home.html">LONELY STONIE<span>®</span></a>
+        <p>EVERYDAY ESSENTIALS.<br>MADE FOR YOUR OWN STYLE.</p>
+        <a href="home.html" class="footer-back">BACK TO HOME ↑</a>
+    </div>
+
+    <div class="footer-bottom">
+        <span>© 2026 LONELY STONIE. ALL RIGHTS RESERVED.</span>
+        <span>BUILT FOR INDIVIDUALITY.</span>
+    </div>
+</footer>
+
+<!-- PRODUCT PURCHASE MODAL -->
+<div class="modal-overlay" id="productModal" hidden>
+    <section class="purchase-modal" role="dialog" aria-modal="true" aria-labelledby="modalProductName">
+
+        <button type="button" class="icon-close" id="modalClose" aria-label="Close">×</button>
+
+        <div class="modal-product-visual">
+            <span class="modal-visual-label">LONELY STONIE®</span>
+            <img id="modalProductImage" src="" alt="Selected product">
+        </div>
+
+        <div class="modal-product-content">
+            <p class="eyebrow">YOUR SELECTION / 001</p>
+
+            <h2 id="modalProductName">Product Name</h2>
+            <p id="modalProductId" class="modal-product-id"></p>
+            <p id="modalProductPrice" class="modal-price">0₫</p>
+
+            <div class="modal-divider"></div>
+
+            <div class="form-group">
+                <label for="modalSize">SELECT SIZE <span>*</span></label>
+                <select id="modalSize">
+                    <option value="">Choose your size</option>
+                    <option value="S">S</option>
+                    <option value="M">M</option>
+                    <option value="L">L</option>
+                    <option value="XL">XL</option>
+                    <option value="FREESIZE">One Size</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="modalQuantity">QUANTITY</label>
+                <div class="quantity-control">
+                    <button type="button" id="quantityMinus" aria-label="Decrease quantity">−</button>
+                    <input id="modalQuantity" type="number" min="1" max="99" value="1">
+                    <button type="button" id="quantityPlus" aria-label="Increase quantity">+</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="modalCouponInput">PROMO CODE</label>
+                <div class="coupon-entry">
+                    <input id="modalCouponInput" placeholder="Enter promo code" autocomplete="off">
+                    <button type="button" id="modalApplyCoupon">APPLY</button>
+                </div>
+                <p id="modalCouponMessage" class="coupon-message"></p>
+            </div>
+
+            <div class="purchase-summary">
+                <div><span>Subtotal</span><strong id="modalSubtotal">0₫</strong></div>
+                <div><span>Discount</span><strong id="modalDiscount">0₫</strong></div>
+                <div class="summary-total"><span>Total</span><strong id="modalTotal">0₫</strong></div>
+            </div>
+
+            <p id="modalMessage" class="form-message"></p>
+
+            <button type="button" id="modalAddToCart" class="dark-button full-button">
+                ADD TO BAG <span>↗</span>
+            </button>
+
+            <button type="button" id="continueShopping" class="text-button">
+                CONTINUE SHOPPING
+            </button>
+
+            <p class="modal-footnote">SECURE CHECKOUT · EVERYDAY STREETWEAR</p>
+        </div>
+
+    </section>
+</div>
+
+<!-- QUICK SHOPPING BAG -->
+<div id="cartOverlay" class="cart-overlay" hidden></div>
+
+<aside id="cartPanel" class="cart-panel" aria-label="Quick Shopping Bag" aria-hidden="true">
+
+    <div class="cart-panel-header">
+        <div>
+            <p class="eyebrow">LONELY STONIE / YOUR SELECTION</p>
+            <h2>YOUR BAG <span id="drawerCartCount">(0)</span></h2>
+        </div>
+        <button type="button" id="closeCart" class="icon-close" aria-label="Close">×</button>
+    </div>
+
+    <div class="cart-progress">
+        <span>YOUR ITEMS</span>
+        <span>READY WHEN YOU ARE.</span>
+    </div>
+
+    <div id="cartItems" class="cart-items">
+        <p class="empty-cart">Your bag is currently empty.</p>
+    </div>
+
+    <div class="cart-panel-footer">
+
+        <label for="cartCouponInput">PROMO CODE</label>
+
+        <div class="coupon-entry">
+            <input id="cartCouponInput" placeholder="Enter promo code" autocomplete="off">
+            <button type="button" id="applyCoupon">APPLY</button>
+        </div>
+
+        <p id="couponMessage" class="coupon-message"></p>
+
+        <div class="cart-total-row">
+            <span>Subtotal</span>
+            <strong id="cartSubtotal">0₫</strong>
+        </div>
+
+        <div class="cart-total-row">
+            <span>Discount</span>
+            <strong id="cartDiscount">0₫</strong>
+        </div>
+
+        <div class="cart-total-row cart-grand-total">
+            <span>ORDER TOTAL</span>
+            <strong id="cartTotal">0₫</strong>
+        </div>
+
+        <a href="cart.html" class="dark-button full-button checkout-link">
+            VIEW BAG <span>↗</span>
+        </a>
+
+        <a href="checkout.html" class="outline-button full-button">
+            PROCEED TO CHECKOUT
+        </a>
+
+        <p class="cart-secure-note">THANK YOU FOR SHOPPING WITH LONELY STONIE.</p>
+    </div>
+</aside>
+
+<button id="floatingCartButton" class="floating-cart" type="button" aria-label="Open shopping bag">
+    <span class="floating-bag-icon">BAG</span>
+    <span id="floatingCartCount">0</span>
+</button>
+
+</body>
+</html>

@@ -1,0 +1,984 @@
+
+/* =========================================
+   LONELY STONIE - ADMIN ORDERS
+   Complete responsive stylesheet
+========================================= */
+
+:root {
+    --page-bg: #f5f3f0;
+    --surface: #ffffff;
+    --text: #171717;
+    --muted: #77736f;
+    --border: #e8e4df;
+    --accent: #171717;
+    --accent-hover: #383838;
+    --soft-bg: #f8f7f5;
+    --success: #26734d;
+    --success-bg: #e8f5ed;
+    --warning: #98651b;
+    --warning-bg: #fff4dc;
+    --danger: #b63c36;
+    --danger-bg: #fff0ee;
+    --radius: 12px;
+    --shadow: 0 4px 18px rgba(25, 20, 15, 0.04);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background: var(--page-bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid #777;
+    outline-offset: 3px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.admin-header {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    min-height: 78px;
+    padding: 16px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    flex-shrink: 0;
+    color: var(--text);
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    line-height: 1.3;
+}
+
+.admin-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 26px;
+    flex-wrap: wrap;
+}
+
+.admin-navigation a {
+    color: #66615d;
+    font-size: 13px;
+    transition: color 0.2s ease;
+}
+
+.admin-navigation a:hover,
+.admin-navigation a.active {
+    color: var(--text);
+    font-weight: 700;
+}
+
+.admin-label {
+    flex-shrink: 0;
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: var(--soft-bg);
+    color: #55504b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.orders-container {
+    width: 90%;
+    max-width: 1320px;
+    min-width: 0;
+    margin: 42px auto 60px;
+}
+
+.orders-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.orders-heading h1 {
+    margin: 0 0 8px;
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.8px;
+}
+
+.heading-description {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.refresh-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background 0.2s ease;
+}
+
+.refresh-btn:hover {
+    background: #eeece8;
+}
+
+/* =========================================
+   STATISTICS CARDS
+========================================= */
+
+.order-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    min-width: 0;
+    padding: 23px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.stat-card p {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    margin: 0;
+    font-size: clamp(22px, 2.4vw, 29px);
+    line-height: 1.25;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.stat-card .stat-note {
+    display: block;
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* =========================================
+   ORDERS PANEL
+========================================= */
+
+.orders-panel {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 23px 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.panel-heading h2 {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+.order-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    min-height: 28px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    background: var(--soft-bg);
+    color: #625d58;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* =========================================
+   SEARCH AND FILTER
+========================================= */
+
+.orders-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 210px;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.search-box {
+    width: 100%;
+    min-width: 0;
+}
+
+.search-box input,
+.orders-toolbar select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    padding: 0 13px;
+    border: 1px solid #dedad5;
+    border-radius: 7px;
+    background: #fff;
+    color: var(--text);
+    font-size: 13px;
+}
+
+.search-box input::placeholder {
+    color: #a19b95;
+}
+
+.search-box input:focus,
+.orders-toolbar select:focus {
+    border-color: #77716a;
+    outline: none;
+}
+
+/* =========================================
+   ORDERS TABLE
+========================================= */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
+.orders-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    border-spacing: 0;
+    text-align: left;
+}
+
+.orders-table thead {
+    background: #faf9f7;
+}
+
+.orders-table th {
+    padding: 15px 18px;
+    border-bottom: 1px solid var(--border);
+    color: #77716b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.orders-table td {
+    padding: 17px 18px;
+    border-bottom: 1px solid #f0ede9;
+    color: #37332f;
+    font-size: 13px;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.orders-table tbody tr {
+    transition: background 0.15s ease;
+}
+
+.orders-table tbody tr:hover {
+    background: #fcfbf9;
+}
+
+.orders-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.order-id {
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+}
+
+.customer-name {
+    display: block;
+    color: var(--text);
+    font-weight: 600;
+}
+
+.customer-contact {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.order-amount {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* =========================================
+   STATUS BADGES
+========================================= */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 10px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-pending {
+    background: var(--warning-bg);
+    color: var(--warning);
+}
+
+.status-processing {
+    background: #eaf1ff;
+    color: #315b9a;
+}
+
+.status-completed {
+    background: var(--success-bg);
+    color: var(--success);
+}
+
+.status-cancelled {
+    background: var(--danger-bg);
+    color: var(--danger);
+}
+
+/* =========================================
+   TABLE ACTIONS
+========================================= */
+
+.order-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.action-btn:hover {
+    background: #f1efec;
+    border-color: #c9c3bc;
+}
+
+.action-btn.danger-btn {
+    color: var(--danger);
+}
+
+.action-btn.danger-btn:hover {
+    background: var(--danger-bg);
+    border-color: #efc9c5;
+}
+
+/* =========================================
+   EMPTY STATE AND FOOTER TEXT
+========================================= */
+
+.empty-orders {
+    padding: 45px 20px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.empty-orders h3 {
+    margin: 0 0 8px;
+    color: var(--text);
+    font-size: 17px;
+}
+
+.empty-orders p {
+    margin: 0;
+    font-size: 13px;
+}
+
+.orders-footer,
+#ordersFooterText {
+    padding: 15px 24px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* =========================================
+   BUTTONS INSIDE MODAL
+========================================= */
+
+.back-shop-btn,
+.secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 9px 15px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #fff;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.back-shop-btn:hover,
+.secondary-btn:hover {
+    background: #f1efec;
+}
+
+/* =========================================
+   ORDER DETAILS MODAL
+========================================= */
+
+.order-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 15, 15, 0.55);
+}
+
+.order-modal.show {
+    display: flex;
+}
+
+.order-modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 26px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.18);
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.modal-header p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.modal-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--text);
+    font-size: 20px;
+}
+
+.modal-close:hover {
+    background: #f1efec;
+}
+
+.order-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 22px 0;
+}
+
+.detail-card {
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fcfbf9;
+}
+
+.detail-label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.detail-value {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.modal-section {
+    margin-top: 24px;
+}
+
+.modal-section h3 {
+    margin: 0 0 13px;
+    font-size: 15px;
+}
+
+.modal-items {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.modal-items th,
+.modal-items td {
+    padding: 11px 8px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    font-size: 12px;
+}
+
+.modal-items th {
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.modal-items td:last-child,
+.modal-items th:last-child {
+    text-align: right;
+}
+
+.modal-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+/* =========================================
+   ADMIN FOOTER
+========================================= */
+
+.admin-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    width: 100%;
+    padding: 24px 5%;
+    border-top: 1px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.admin-footer p {
+    margin: 0;
+}
+
+/* =========================================
+   RESPONSIVE: TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+    .admin-header {
+        padding-right: 4%;
+        padding-left: 4%;
+    }
+
+    .orders-container {
+        width: 92%;
+    }
+
+    .order-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .stat-card {
+        padding: 19px;
+    }
+
+    .admin-navigation {
+        gap: 16px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE: MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+    .admin-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+        padding: 18px 5%;
+    }
+
+    .admin-navigation {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 12px 18px;
+    }
+
+    .admin-label {
+        align-self: flex-start;
+    }
+
+    .orders-container {
+        width: 92%;
+        margin-top: 28px;
+        margin-bottom: 35px;
+    }
+
+    .orders-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 22px;
+    }
+
+    .orders-heading h1 {
+        font-size: 27px;
+    }
+
+    .order-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 22px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card p {
+        font-size: 12px;
+    }
+
+    .stat-card h2 {
+        font-size: 22px;
+    }
+
+    .panel-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 18px;
+        gap: 10px;
+    }
+
+    .orders-toolbar {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 16px 18px;
+        gap: 10px;
+    }
+
+    .orders-table {
+        min-width: 850px;
+    }
+
+    .orders-table th,
+    .orders-table td {
+        padding: 13px 14px;
+    }
+
+    .order-modal {
+        padding: 10px;
+    }
+
+    .order-modal-content {
+        max-height: 92vh;
+        padding: 18px;
+    }
+
+    .order-details-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .modal-header h2 {
+        font-size: 19px;
+    }
+
+    .admin-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 20px 5%;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY AND PRINT
+========================================= */
+
+[hidden] {
+    display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+@media print {
+    .admin-header,
+    .admin-footer,
+    .orders-toolbar,
+    .refresh-btn,
+    .order-actions,
+    .order-modal {
+        display: none !important;
+    }
+
+    body {
+        background: #fff;
+    }
+
+    .orders-container {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
+
+    .orders-panel,
+    .stat-card {
+        box-shadow: none;
+    }
+}
+
+/* ORDER DETAILS MODAL - FIX */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 15, 15, 0.55);
+}
+
+.modal[hidden] {
+    display: none !important;
+}
+
+.modal-overlay {
+    position: absolute;
+    inset: 0;
+}
+
+.modal-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 760px;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 26px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.18);
+}
+
+.modal-body {
+    padding-top: 18px;
+}
+
+.table-loading {
+    padding: 30px !important;
+    text-align: center;
+    color: #777;
+}
+
+@media (max-width: 600px) {
+    .modal {
+        padding: 10px;
+    }
+
+    .modal-content {
+        max-height: 92vh;
+        padding: 18px;
+    }
+}
+
+/* CHECKOUT-ORDERS MODAL CONNECTION FIX */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 15, 15, 0.55);
+}
+
+.modal[hidden] {
+    display: none !important;
+}
+
+.modal-overlay {
+    position: absolute;
+    inset: 0;
+}
+
+.modal-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 760px;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 26px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.18);
+}
+
+.modal-body {
+    padding-top: 18px;
+}
+
+.table-loading {
+    padding: 30px !important;
+    text-align: center;
+    color: #777;
+}
+
+@media (max-width: 600px) {
+    .modal {
+        padding: 10px;
+    }
+
+    .modal-content {
+        max-height: 92vh;
+        padding: 18px;
+    }
+}
+
+

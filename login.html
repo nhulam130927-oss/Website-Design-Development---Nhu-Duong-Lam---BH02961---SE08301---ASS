@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LONELY STONIE | Sign In</title>
+    <link rel="stylesheet" href="login.css">
+    <script src="login.js" defer></script>
+</head>
+<body>
+
+    <main class="account-container">
+
+        <!-- Banner bên trái -->
+        <section class="account-image">
+            <div class="image-content">
+                <p>INDEPENDENT STREETWEAR</p>
+                <h1>YOUR STYLE.<br>YOUR RULES.</h1>
+                <span>LONELY STONIE — VIETNAM</span>
+            </div>
+        </section>
+
+        <!-- Khu vực đăng nhập / đăng ký -->
+        <section class="account-form">
+            <a href="home.html" class="logo" style="text-decoration:none;color:inherit;">L/S®</a>
+
+            <!-- Tab chuyển đổi -->
+            <div class="form-tabs">
+                <button type="button" id="loginTab" class="active">SIGN IN</button>
+                <button type="button" id="registerTab">REGISTER</button>
+            </div>
+
+            <div class="form-heading">
+                <h2 id="formTitle">Sign In</h2>
+                <p id="formDescription">Welcome back.</p>
+            </div>
+
+            <div id="formMessage" class="message"></div>
+
+            <form id="accountForm">
+
+                <div class="form-group" id="nameGroup" hidden>
+                    <label for="fullName">FULL NAME</label>
+                    <input
+                        type="text"
+                        id="fullName"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                    >
+                </div>
+
+                <div class="form-group" id="phoneGroup" hidden>
+                    <label for="phone">PHONE NUMBER</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="Enter your phone number"
+                        autocomplete="tel"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">EMAIL</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group" id="addressGroup" hidden>
+                    <label for="address">DEFAULT SHIPPING ADDRESS</label>
+                    <input
+                        type="text"
+                        id="address"
+                        placeholder="Street address, district, city"
+                        autocomplete="street-address"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">PASSWORD</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+                <div class="form-group" id="confirmGroup" hidden>
+                    <label for="confirmPassword">CONFIRM PASSWORD</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm your password"
+                        autocomplete="new-password"
+                        minlength="8"
+                    >
+                </div>
+
+                <button type="submit" class="submit-button" id="submitButton">
+                    SIGN IN
+                </button>
+
+            </form>
+
+            <p class="switch-text" id="switchText">
+                Don't have an account?
+                <button type="button" id="switchButton">Register</button>
+            </p>
+        </section>
+
+    </main>
+
+</body>
+</html>

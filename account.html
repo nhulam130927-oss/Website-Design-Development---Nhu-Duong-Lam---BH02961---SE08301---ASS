@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111111">
+    <title>Account | LONELY STONIE</title>
+
+    <link rel="stylesheet" href="account.css">
+    <script src="auth.js" data-require="login"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="home.html" class="brand">L/S<span>®</span></a>
+
+    <nav class="nav-menu" aria-label="Main navigation">
+        <a href="home.html">HOME</a>
+        <a href="products.html?category=new">NEW ARRIVALS</a>
+        <a href="products.html?category=t-shirts">TOP</a>
+        <a href="products.html?category=bottoms">BOTTOM</a>
+        <a href="products.html?category=accessories">ACCESSORIES</a>
+        <a href="orders.html">ORDERS</a>
+    </nav>
+
+    <div class="nav-icons">
+        <a href="account.html" class="active" aria-label="Account" title="Account">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4 21v-2a8 8 0 0 1 16 0v2"></path>
+            </svg>
+        </a>
+        <a href="cart.html" aria-label="Cart" title="Cart">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 8h14l1 13H4L5 8Z"></path>
+                <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+            </svg>
+        </a>
+    </div>
+</header>
+
+<main class="account-container">
+    <section class="account-heading">
+        <p class="eyebrow">MEMBER AREA</p>
+        <h1>Customer Account</h1>
+        <p>Manage your profile, shipping details, and order history with LONELY STONIE.</p>
+    </section>
+
+    <div id="accountNotice" class="notice" role="status" hidden></div>
+
+    <!-- LOGGED-IN VIEW: PROFILE & ORDERS -->
+    <section id="profileSection" class="profile-layout">
+        <div class="card">
+            <div class="card-top">
+                <div>
+                    <p class="eyebrow">PROFILE</p>
+                    <h2 id="profileTitle">Customer</h2>
+                </div>
+                <button type="button" id="signOutBtn" class="ghost-btn">SIGN OUT</button>
+            </div>
+
+            <form id="profileForm" class="stack-form">
+                <div class="form-group">
+                    <label for="profileName">Full Name *</label>
+                    <input id="profileName" type="text" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="profilePhone">Phone Number *</label>
+                    <input id="profilePhone" type="tel" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="profileEmail">Email Address</label>
+                    <input id="profileEmail" type="email" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="profileAddress">Default Shipping Address *</label>
+                    <input id="profileAddress" type="text" required>
+                </div>
+
+                <button type="submit" class="primary-btn">SAVE PROFILE</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <div>
+                    <p class="eyebrow">PURCHASE HISTORY</p>
+                    <h2>My Orders</h2>
+                </div>
+                <a href="products.html" class="inline-link">SHOP MORE ↗</a>
+            </div>
+
+            <div id="myOrdersList" class="orders-list"></div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <a href="home.html" class="footer-brand">L/S®</a>
+    <p>INDEPENDENT STREETWEAR · VIETNAM</p>
+    <p class="copyright">© 2026 LONELY STONIE — STUDENT PROJECT</p>
+</footer>
+
+<script src="account.js"></script>
+</body>
+</html>

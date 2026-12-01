@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Management | LONELY STONIE</title>
+
+    <!-- Connect CSS -->
+    <link rel="stylesheet" href="./orders.css">
+
+    <!-- Kiểm tra quyền: chỉ admin được vào (KHÔNG dùng defer) -->
+    <script src="./auth.js" data-require="admin"></script>
+
+    <!-- Connect JavaScript -->
+    <script src="./orders.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="admin-header">
+        <a href="home.html" class="brand">
+            LONELY STONIE
+        </a>
+
+        <nav class="admin-navigation">
+            <a href="home.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="orders.html" class="active">Orders</a>
+        </nav>
+
+        <div class="admin-label">
+            ADMIN PANEL
+        </div>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="orders-container">
+
+        <!-- PAGE TITLE -->
+        <section class="orders-heading">
+            <div>
+                <p class="eyebrow">STORE MANAGEMENT</p>
+
+                <h1>Order Management</h1>
+
+                <p class="heading-description">
+                    Manage and track customer orders in one place.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                class="refresh-btn"
+                onclick="window.location.reload()"
+            >
+                &#8635; Refresh
+            </button>
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="order-stats">
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Total Orders</span>
+                    <span class="stat-icon">&#9776;</span>
+                </div>
+
+                <h2 id="totalOrders">0</h2>
+
+                <p>All recorded orders</p>
+            </article>
+
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Pending</span>
+                    <span class="stat-icon">&#9203;</span>
+                </div>
+
+                <h2 id="pendingOrders">0</h2>
+
+                <p>Orders awaiting processing</p>
+            </article>
+
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Completed</span>
+                    <span class="stat-icon">&#10003;</span>
+                </div>
+
+                <h2 id="completedOrders">0</h2>
+
+                <p>Successfully completed orders</p>
+            </article>
+
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Total Revenue</span>
+                    <span class="stat-icon">&#8363;</span>
+                </div>
+
+                <h2 id="totalRevenue">0 ₫</h2>
+
+                <p>Value of recorded orders</p>
+            </article>
+
+        </section>
+
+
+        <!-- ORDER MANAGEMENT PANEL -->
+        <section class="orders-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>All Orders</h2>
+
+                    <p>
+                        View customer information and order status.
+                    </p>
+                </div>
+
+                <span class="order-count" id="orderCount">
+                    0 orders
+                </span>
+            </div>
+
+
+            <!-- SEARCH AND FILTER -->
+            <div class="orders-toolbar">
+
+                <div class="search-box">
+                    <span class="search-icon">&#9906;</span>
+
+                    <input
+                        type="search"
+                        id="searchOrder"
+                        placeholder="Search order ID or customer..."
+                        aria-label="Search orders"
+                    >
+                </div>
+
+
+                <select id="statusFilter" aria-label="Filter order status">
+                    <option value="all">All statuses</option>
+                    <option value="pending">Pending</option>
+                    <option value="processing">Processing</option>
+                    <option value="completed">Completed</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+
+            </div>
+
+
+            <!-- ORDER TABLE -->
+            <div class="table-wrapper">
+
+                <table class="orders-table">
+
+                    <thead>
+                        <tr>
+                            <th>ORDER ID</th>
+                            <th>CUSTOMER</th>
+                            <th>DATE</th>
+                            <th>ITEMS</th>
+                            <th>TOTAL</th>
+                            <th>STATUS</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="ordersTableBody">
+                        <tr>
+                            <td colspan="7" class="table-loading">
+                                Loading orders...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- EMPTY STATE -->
+            <div id="emptyOrders" class="empty-orders" hidden>
+                <div class="empty-icon">&#128722;</div>
+
+                <h3>No orders found</h3>
+
+                <p>
+                    Orders will appear here after customers place an order.
+                </p>
+
+                <a href="products.html" class="back-shop-btn">
+                    Go to Products
+                </a>
+            </div>
+
+
+            <!-- TABLE FOOTER -->
+            <div class="table-footer">
+                <p id="ordersFooterText">
+                    Showing 0 orders
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- BACK LINK -->
+        <div class="back-link">
+            <a href="home.html">&larr; Back to Store</a>
+        </div>
+
+    </main>
+
+
+    <!-- ORDER DETAILS MODAL -->
+    <div
+        class="modal"
+        id="orderModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalOrderTitle"
+        hidden
+    >
+
+        <div class="modal-overlay" data-close-modal></div>
+
+        <section class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <p class="eyebrow">ORDER INFORMATION</p>
+
+                    <h2 id="modalOrderTitle">Order Details</h2>
+                </div>
+
+                <button
+                    type="button"
+                    class="modal-close"
+                    id="closeOrderModal"
+                    aria-label="Close dialog"
+                >
+                    &times;
+                </button>
+            </div>
+
+
+            <div id="orderDetailsContent" class="modal-body">
+                <!-- Order details are inserted by orders.js -->
+            </div>
+
+
+            <div class="modal-footer">
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    id="closeOrderModalBottom"
+                >
+                    Close
+                </button>
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer class="admin-footer">
+        <a href="home.html">LONELY STONIE</a>
+
+        <p>
+            &copy; 2026 LONELY STONIE. All rights reserved.
+        </p>
+    </footer>
+
+</body>
+</html>

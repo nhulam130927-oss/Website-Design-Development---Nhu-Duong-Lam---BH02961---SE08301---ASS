@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - LONELY STONIE</title>
+
+    <link rel="stylesheet" href="checkout.css">
+
+    <!-- Bắt buộc đăng nhập mới được thanh toán (KHÔNG dùng defer) -->
+    <script src="auth.js" data-require="login"></script>
+
+    <script src="checkout.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="home.html">LONELY STONIE</a>
+
+        <nav class="navigation">
+            <a href="home.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="checkout.html" class="active">Checkout</a>
+            <a href="account.html">Account</a>
+        </nav>
+    </header>
+
+    <main class="checkout-container">
+        <section class="checkout-heading">
+            <p class="eyebrow">YOUR STYLE, YOUR STORY</p>
+            <h1>Checkout</h1>
+            <p>Complete your information to place an order with LONELY STONIE.</p>
+        </section>
+
+        <div id="checkoutNotice" class="notice" role="status" hidden></div>
+
+        <div class="checkout-layout">
+            <section class="checkout-form-panel">
+                <form id="checkoutForm">
+                    <div class="form-section">
+                        <div class="section-heading">
+                            <span class="section-number">01</span>
+                            <div>
+                                <h2>Shipping Information</h2>
+                                <p>Pre-filled from your account. You can change it for this order.</p>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customerName">Full Name *</label>
+                            <input
+                                id="customerName"
+                                name="customerName"
+                                type="text"
+                                placeholder="Enter your full name"
+                                autocomplete="name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customerPhone">Phone Number *</label>
+                                <input
+                                    id="customerPhone"
+                                    name="customerPhone"
+                                    type="tel"
+                                    placeholder="Enter your phone number"
+                                    autocomplete="tel"
+                                    pattern="[0-9+ .()-]{9,16}"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="customerEmail">Email Address</label>
+                                <input
+                                    id="customerEmail"
+                                    name="customerEmail"
+                                    type="email"
+                                    placeholder="example@email.com"
+                                    autocomplete="email"
+                                    readonly
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customerAddress">Delivery Address *</label>
+                            <input
+                                id="customerAddress"
+                                name="customerAddress"
+                                type="text"
+                                placeholder="Street address, district, city"
+                                autocomplete="street-address"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="orderNote">Order Notes</label>
+                            <textarea
+                                id="orderNote"
+                                name="orderNote"
+                                rows="3"
+                                placeholder="Example: Please deliver outside office hours..."
+                            ></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="section-heading">
+                            <span class="section-number">02</span>
+                            <div>
+                                <h2>Payment Method</h2>
+                                <p>Choose your preferred payment method.</p>
+                            </div>
+                        </div>
+
+                        <label class="payment-option">
+                            <input
+                                type="radio"
+                                name="paymentMethod"
+                                value="cod"
+                                checked
+                            >
+                            <span class="payment-icon">01</span>
+                            <span class="payment-copy">
+                                <strong>Cash on Delivery (COD)</strong>
+                                <small>Pay when you receive your order.</small>
+                            </span>
+                        </label>
+
+                        <label class="payment-option">
+                            <input
+                                type="radio"
+                                name="paymentMethod"
+                                value="bank"
+                            >
+                            <span class="payment-icon">02</span>
+                            <span class="payment-copy">
+                                <strong>Bank Transfer</strong>
+                                <small>Currently records your selection only. Real transactions are not processed.</small>
+                            </span>
+                        </label>
+                    </div>
+
+                    <button type="submit" id="placeOrderBtn" class="place-order-btn">
+                        PLACE ORDER
+                    </button>
+
+                    <p class="secure-note">
+                        By placing your order, you confirm that the shipping information provided is correct.
+                    </p>
+                </form>
+            </section>
+
+            <aside class="order-summary">
+                <div class="summary-heading">
+                    <h2>Your Order</h2>
+                    <span id="itemCount">0 items</span>
+                </div>
+
+                <div id="checkoutItems" class="checkout-items">
+                    <p class="empty-cart">
+                        Loading cart items...
+                    </p>
+                </div>
+
+                <div class="summary-line">
+                    <span>Subtotal</span>
+                    <strong id="subtotal">0 ₫</strong>
+                </div>
+
+                <div class="summary-line">
+                    <span>Shipping Fee</span>
+                    <strong id="shippingFee">30,000 ₫</strong>
+                </div>
+
+                <div class="summary-line total-line">
+                    <span>Total Payment</span>
+                    <strong id="grandTotal">0 ₫</strong>
+                </div>
+
+                <p class="summary-footnote">
+                    The shipping fee is an estimated amount and may be adjusted according to store policies.
+                </p>
+
+                <a class="back-to-shop" href="products.html">
+                    ← Continue Shopping
+                </a>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <a href="home.html">LONELY STONIE</a>
+        <p>© 2026 LONELY STONIE. All rights reserved.</p>
+    </footer>
+</body>
+</html>

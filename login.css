@@ -1,0 +1,236 @@
+:root {
+    --black: #111111;
+    --white: #ffffff;
+    --grey: #777777;
+    --light-grey: #f5f5f5;
+    --border: #e2e2e2;
+    --error: #c62828;
+    --success: #1b5e20;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: var(--black);
+    background: var(--white);
+    min-height: 100vh;
+}
+
+.account-container {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+/* LEFT BANNER */
+
+.account-image {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 48px;
+    color: var(--white);
+    background:
+        linear-gradient(180deg, rgba(17, 17, 17, 0.35), rgba(17, 17, 17, 0.85)),
+        #181818 url("https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1400&q=85") center / cover no-repeat;
+}
+
+.image-content p {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    color: #e0e0e0;
+}
+
+.image-content h1 {
+    font-size: clamp(40px, 5vw, 68px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.image-content span {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #cccccc;
+}
+
+/* RIGHT FORM PANEL */
+
+.account-form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 48px 32px;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    margin-bottom: 28px;
+}
+
+.form-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 28px;
+}
+
+.form-tabs button {
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 12px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--grey);
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.form-tabs button.active {
+    color: var(--black);
+    border-bottom-color: var(--black);
+}
+
+.form-heading {
+    margin-bottom: 20px;
+}
+
+.form-heading h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.form-heading p {
+    font-size: 14px;
+    color: var(--grey);
+}
+
+.message {
+    min-height: 0;
+    font-size: 13px;
+    margin-bottom: 14px;
+    padding: 0;
+    border-radius: 2px;
+}
+
+.message.error {
+    padding: 10px 12px;
+    background: #fdecea;
+    color: var(--error);
+    border-left: 3px solid var(--error);
+}
+
+.message.success {
+    padding: 10px 12px;
+    background: #edf7ed;
+    color: var(--success);
+    border-left: 3px solid var(--success);
+}
+
+#accountForm {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group[hidden] {
+    display: none;
+}
+
+.form-group label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: var(--black);
+}
+
+.form-group input {
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid #cccccc;
+    background: var(--white);
+    color: var(--black);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.form-group input:focus {
+    border-color: var(--black);
+}
+
+.submit-button {
+    margin-top: 6px;
+    height: 46px;
+    background: var(--black);
+    color: var(--white);
+    border: 1px solid var(--black);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.submit-button:hover {
+    background: var(--white);
+    color: var(--black);
+}
+
+.switch-text {
+    margin-top: 22px;
+    font-size: 13px;
+    color: var(--grey);
+}
+
+#switchButton {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: var(--black);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+@media (max-width: 860px) {
+    .account-container {
+        grid-template-columns: 1fr;
+    }
+
+    .account-image {
+        min-height: 240px;
+        padding: 28px 24px;
+    }
+
+    .account-form {
+        padding: 36px 20px 48px;
+    }
+}
